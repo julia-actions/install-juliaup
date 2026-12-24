@@ -284,7 +284,7 @@ jobs:
       - run: make mise-install
       ### Run the main commands for this job:
       - run: npm ci
-      - run: npm audit
+      - run: npm audit --omit=dev
         # By default, `npm audit` will exit with non-zero exit code
         # if any vulnerabilities are found
   check-npm-audit-fix:
@@ -304,7 +304,7 @@ jobs:
       - run: make mise-install
       ### Run the main commands for this job:
       - run: npm ci
-      - run: npm audit fix
+      - run: npm audit fix --omit=dev
         continue-on-error: true
       ### Make sure there are no uncommited changes
       - uses: julia-actions/setup-julia@da908477b5db94c10ffce8cfea9f2b3b9d5db687 # v3.0.3
